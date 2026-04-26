@@ -1,4 +1,4 @@
-﻿name: Deploy Backend (Railway)
+name: Deploy Backend (Railway)
 
 on:
   push:
@@ -45,7 +45,7 @@ jobs:
           NODE_ENV: test
       - name: Post CI status on PR
         if: github.event_name == 'pull_request' && always()
-        uses: actions/github-script@v7
+        uses: actions/github-script@v9
         with:
           script: |
             const status = '${{ job.status }}' === 'success' ? 'OK' : 'FAIL';
