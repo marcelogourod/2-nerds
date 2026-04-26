@@ -1,4 +1,4 @@
-﻿name: Deploy Backend (Railway)
+name: Deploy Backend (Railway)
 
 on:
   push:
@@ -32,7 +32,7 @@ jobs:
       pull-requests: write
     steps:
       - uses: actions/checkout@v4
-      - uses: pnpm/action-setup@v3  # v3 le versao do package.json automaticamente
+      - uses: pnpm/action-setup@v6  # v3 le versao do package.json automaticamente
       - uses: actions/setup-node@v4
         with:
           node-version: '20'
