@@ -1,0 +1,847 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="2 Nerds - Portal de cultura pop: filmes, games, animes e HQs">
+    <title>2 Nerds - Portal Pop Culture</title>
+    <link rel="icon" type="image/png" href="../favicon.png">
+    
+    <style>
+        /* Variáveis CSS */
+        :root {
+            --color-yellow: #f1c40f;
+            --color-yellow-dark: #f39c12;
+            --color-red: #e74c3c;
+            --color-black: #000000;
+            
+            --bg-primary: #1a1a1a;
+            --bg-secondary: #242424;
+            --bg-tertiary: #2a2a2a;
+            --bg-card: #2a2a2a;
+            --bg-card-hover: #333333;
+            
+            --text-primary: #ffffff;
+            --text-secondary: #b3b3b3;
+            --text-muted: #808080;
+            
+            --border-color: rgba(255, 255, 255, 0.08);
+            
+            --shadow-sm: 0 2px 6px rgba(0, 0, 0, 0.15);
+            --shadow-md: 0 4px 12px rgba(0, 0, 0, 0.2);
+            --shadow-lg: 0 8px 20px rgba(0, 0, 0, 0.25);
+            --shadow-xl: 0 12px 30px rgba(0, 0, 0, 0.3);
+            
+            --spacing-xs: 0.25rem;
+            --spacing-sm: 0.5rem;
+            --spacing-md: 1rem;
+            --spacing-lg: 1.5rem;
+            --spacing-xl: 2rem;
+            --spacing-xxl: 3rem;
+            
+            --radius-sm: 6px;
+            --radius-md: 10px;
+            --radius-lg: 16px;
+            
+            --transition-fast: 0.15s ease-in-out;
+            --transition-base: 0.3s ease-in-out;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+            background: linear-gradient(135deg, var(--bg-primary) 0%, var(--bg-secondary) 100%);
+            color: var(--text-primary);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* SIDEBAR NAVIGATION */
+        .main-sidebar {
+            width: 260px;
+            position: fixed;
+            top: 0;
+            left: 0;
+            height: 100vh;
+            background: linear-gradient(180deg, var(--bg-primary) 0%, var(--bg-secondary) 100%);
+            border-right: 2px solid var(--color-yellow);
+            display: flex;
+            flex-direction: column;
+            padding: var(--spacing-md) 0;
+            box-shadow: var(--shadow-lg);
+            z-index: 1000;
+            overflow-y: auto;
+            scrollbar-width: none;
+            -ms-overflow-style: none;
+        }
+
+        .main-sidebar::-webkit-scrollbar {
+            display: none;
+        }
+
+        .sidebar-header {
+            padding: var(--spacing-xl) var(--spacing-lg);
+            border-bottom: 1px solid var(--border-color);
+            margin-bottom: var(--spacing-md);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .sidebar-logo {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .sidebar-logo img {
+            max-width: 140px;
+            height: auto;
+            margin: 0 auto;
+        }
+
+        .sidebar-nav {
+            flex-grow: 1;
+            padding: 0 var(--spacing-md);
+        }
+
+        .sidebar-nav-link {
+            display: flex;
+            align-items: center;
+            gap: var(--spacing-sm);
+            padding: var(--spacing-sm) var(--spacing-md);
+            color: var(--text-secondary);
+            text-decoration: none;
+            font-weight: 600;
+            border-radius: var(--radius-sm);
+            transition: all var(--transition-fast);
+            margin-bottom: 4px;
+        }
+
+        .sidebar-nav-link:hover {
+            background: rgba(241, 196, 15, 0.1);
+            color: var(--color-yellow);
+        }
+
+        .sidebar-nav-link.active {
+            background: rgba(241, 196, 15, 0.25);
+            color: var(--color-yellow);
+            border-left: 3px solid var(--color-yellow);
+            font-weight: 700;
+        }
+
+        .nav-icon {
+            width: 20px;
+            height: 20px;
+            font-size: 0.9rem;
+            font-weight: 700;
+            color: var(--text-muted);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .sidebar-nav-link:hover .nav-icon,
+        .sidebar-nav-link.active .nav-icon {
+            color: var(--color-yellow);
+            transform: scale(1.1);
+        }
+
+        .nav-count {
+            margin-left: auto;
+            font-size: 0.75rem;
+            background: rgba(255, 255, 255, 0.05);
+            padding: 0.2rem 0.5rem;
+            border-radius: 4px;
+            min-width: 24px;
+            text-align: center;
+            color: var(--text-muted);
+            transition: all var(--transition-fast);
+        }
+
+        .sidebar-nav-link:hover .nav-count,
+        .sidebar-nav-link.active .nav-count {
+            background: rgba(241, 196, 15, 0.2);
+            color: var(--color-yellow);
+        }
+
+        /* Divider */
+        .sidebar-divider {
+            height: 1px;
+            background: var(--border-color);
+            margin: var(--spacing-md) var(--spacing-md);
+        }
+
+        /* Social Links */
+        .sidebar-social {
+            padding: var(--spacing-md) var(--spacing-md);
+            border-top: 1px solid var(--border-color);
+            text-align: center;
+        }
+
+        .sidebar-widget-title {
+            font-size: 0.7rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            color: var(--text-muted);
+            margin-bottom: var(--spacing-sm);
+        }
+
+        .social-links {
+            display: flex;
+            justify-content: center;
+            gap: var(--spacing-sm);
+            margin-top: var(--spacing-sm);
+        }
+
+        .social-link {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            color: var(--text-secondary);
+            font-size: 1.2rem;
+            transition: all var(--transition-fast);
+            box-shadow: var(--shadow-sm);
+            text-decoration: none;
+        }
+
+        .social-link:hover {
+            background: rgba(241, 196, 15, 0.15);
+            border-color: var(--color-yellow);
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-md);
+        }
+
+        /* Footer */
+        .sidebar-footer {
+            padding: var(--spacing-md);
+            text-align: center;
+            font-size: 0.75rem;
+            color: var(--text-muted);
+            border-top: 1px solid var(--border-color);
+            margin-top: var(--spacing-md);
+        }
+
+        .sidebar-footer p {
+            margin: 0.2rem 0;
+        }
+
+        /* MOBILE TOGGLE */
+        .sidebar-toggle {
+            display: none;
+            position: fixed;
+            top: 1rem;
+            left: 1rem;
+            z-index: 1001;
+            background: var(--color-yellow);
+            color: var(--color-black);
+            border: none;
+            width: 44px;
+            height: 44px;
+            border-radius: var(--radius-md);
+            font-size: 1.5rem;
+            cursor: pointer;
+            box-shadow: var(--shadow-lg);
+        }
+
+        /* PAGE WRAPPER */
+        .page-wrapper {
+            margin-left: 260px;
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 var(--spacing-xl);
+        }
+
+        /* HERO */
+        .hero-compact {
+            background: linear-gradient(135deg, #242424 0%, #2a2a2a 100%);
+            border-bottom: 3px solid var(--color-yellow);
+            padding: var(--spacing-md) 0;
+        }
+
+        .hero-content {
+            display: grid;
+            grid-template-columns: 1fr 350px;
+            gap: var(--spacing-xxl);
+            align-items: center;
+            padding: var(--spacing-lg) 0;
+        }
+
+        .hero-content-simple {
+            text-align: center;
+            max-width: 800px;
+            margin: 0 auto;
+            padding: var(--spacing-xl) 0;
+        }
+
+        .hero-content-simple h1 {
+            font-size: 2rem;
+            font-weight: 700;
+            line-height: 1.2;
+            margin-bottom: var(--spacing-sm);
+            color: var(--text-primary);
+        }
+
+        .hero-content-simple p {
+            font-size: 1rem;
+            color: var(--text-secondary);
+            line-height: 1.6;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .hero-text-block h1 {
+            font-size: 2rem;
+            font-weight: 700;
+            line-height: 1.2;
+            margin-bottom: var(--spacing-sm);
+            color: var(--text-primary);
+        }
+
+        .hero-highlight {
+            color: var(--color-yellow);
+            font-weight: 900;
+        }
+
+        .hero-text-block p {
+            font-size: 1.05rem;
+            color: var(--text-secondary);
+            line-height: 1.6;
+            max-width: 500px;
+        }
+
+        .hero-meta {
+            display: flex;
+            align-items: center;
+            gap: var(--spacing-lg);
+            margin-top: var(--spacing-md);
+            font-size: 0.9rem;
+            color: var(--text-muted);
+        }
+
+        .hero-meta-item {
+            display: flex;
+            align-items: center;
+            gap: var(--spacing-xs);
+        }
+
+        .hero-meta-number {
+            font-weight: 700;
+            color: var(--color-yellow);
+        }
+
+        .hero-mascot-small {
+            width: 100%;
+            height: auto;
+            max-width: 320px;
+            animation: float-subtle 4s ease-in-out infinite;
+            filter: drop-shadow(0 8px 24px rgba(0, 0, 0, 0.6));
+            opacity: 0.9;
+        }
+
+        @keyframes float-subtle {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-8px); }
+        }
+
+        /* PORTAL MAIN LAYOUT */
+        .portal-main-layout {
+            padding: var(--spacing-xxl) 0;
+            background: #1e1e1e;
+        }
+
+        .portal-grid {
+            display: grid;
+            grid-template-columns: 1fr 350px;
+            gap: var(--spacing-xl);
+            align-items: start;
+        }
+
+        /* FEATURED SECTION */
+        .featured-section {
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            gap: var(--spacing-lg);
+            margin-bottom: var(--spacing-xl);
+        }
+
+        .featured-main {
+            background: var(--bg-card);
+            border-radius: var(--radius-lg);
+            overflow: hidden;
+            transition: transform var(--transition-base);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+        }
+
+        .featured-main:hover {
+            transform: translateY(-4px);
+            box-shadow: var(--shadow-xl);
+        }
+
+        .featured-main-image {
+            width: 100%;
+            height: 400px;
+            object-fit: cover;
+        }
+
+        .featured-main-content {
+            padding: var(--spacing-lg);
+        }
+
+        .featured-main-category {
+            display: inline-block;
+            padding: 0.4rem 0.8rem;
+            background: var(--color-yellow);
+            color: var(--color-black);
+            font-size: 0.75rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            border-radius: var(--radius-sm);
+            margin-bottom: var(--spacing-sm);
+        }
+
+        .featured-main-title {
+            font-size: 1.75rem;
+            font-weight: 800;
+            line-height: 1.2;
+            margin-bottom: var(--spacing-sm);
+        }
+
+        .featured-main-title:hover {
+            color: var(--color-yellow);
+        }
+
+        .featured-main-summary {
+            font-size: 0.95rem;
+            color: var(--text-secondary);
+            line-height: 1.6;
+            margin-bottom: var(--spacing-md);
+        }
+
+        .featured-main-meta {
+            display: flex;
+            align-items: center;
+            gap: var(--spacing-md);
+            font-size: 0.85rem;
+            color: var(--text-muted);
+        }
+
+        /* NEWS GRID */
+        .news-grid-3col {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: var(--spacing-lg);
+            margin-bottom: var(--spacing-xl);
+        }
+
+        .news-card-compact {
+            background: var(--bg-card);
+            border-radius: var(--radius-md);
+            overflow: hidden;
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            transition: all var(--transition-base);
+            box-shadow: 0 2px 6px rgba(0, 0, 0, 0.15);
+        }
+
+        .news-card-compact:hover {
+            transform: translateY(-4px);
+            border-color: rgba(241, 196, 15, 0.3);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .news-card-compact-image {
+            width: 100%;
+            height: 180px;
+            object-fit: cover;
+        }
+
+        .news-card-compact-content {
+            padding: var(--spacing-md);
+        }
+
+        .news-card-compact-category {
+            font-size: 0.7rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            color: var(--color-yellow);
+            margin-bottom: var(--spacing-xs);
+        }
+
+        .news-card-compact-title {
+            font-size: 1.05rem;
+            font-weight: 700;
+            line-height: 1.3;
+        }
+
+        .news-card-compact-title:hover {
+            color: var(--color-yellow);
+        }
+
+        /* SIDEBAR WIDGETS */
+        .sidebar {
+            position: sticky;
+            top: var(--spacing-lg);
+            display: flex;
+            flex-direction: column;
+            gap: var(--spacing-lg);
+        }
+
+        .sidebar-widget {
+            background: var(--bg-card);
+            border-radius: var(--radius-lg);
+            padding: var(--spacing-lg);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            box-shadow: 0 2px 6px rgba(0, 0, 0, 0.15);
+        }
+
+        .trending-list {
+            display: flex;
+            flex-direction: column;
+            gap: var(--spacing-md);
+        }
+
+        .trending-item {
+            display: flex;
+            gap: var(--spacing-sm);
+            transition: transform var(--transition-fast);
+        }
+
+        .trending-item:hover {
+            transform: translateX(4px);
+        }
+
+        .trending-number {
+            font-size: 1.5rem;
+            font-weight: 900;
+            color: var(--color-yellow);
+            line-height: 1;
+            width: 30px;
+            text-align: center;
+        }
+
+        .trending-content-title {
+            font-size: 0.9rem;
+            font-weight: 700;
+            line-height: 1.3;
+            margin-bottom: 0.25rem;
+        }
+
+        .trending-content-meta {
+            font-size: 0.75rem;
+            color: var(--text-muted);
+        }
+
+        /* FOOTER */
+        .footer {
+            background: linear-gradient(180deg, #1e1e1e 0%, #242424 100%);
+            padding: var(--spacing-xxl) 0 var(--spacing-lg);
+            border-top: 2px solid var(--color-yellow);
+            margin-top: var(--spacing-xxl);
+        }
+
+        .footer-content {
+            text-align: center;
+            color: var(--text-secondary);
+        }
+
+        /* RESPONSIVE */
+        @media (max-width: 1024px) {
+            .main-sidebar {
+                transform: translateX(-100%);
+                transition: transform var(--transition-base);
+            }
+            
+            .main-sidebar.active {
+                transform: translateX(0);
+            }
+            
+            .page-wrapper {
+                margin-left: 0;
+            }
+            
+            .sidebar-toggle {
+                display: flex;
+                align-items: center;
+                justify-content: center;
+            }
+            
+            .portal-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .news-grid-3col {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            
+            .featured-section {
+                grid-template-columns: 1fr;
+            }
+            
+            .hero-content {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .news-grid-3col {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<!-- Sidebar Navigation -->
+<aside class="main-sidebar" id="mainSidebar">
+    <div class="sidebar-header">
+        <a href="#" class="sidebar-logo">
+            <img src="../logo.png" alt="2 Nerds Logo">
+        </a>
+    </div>
+    
+    <nav class="sidebar-nav">
+        <a href="#" class="sidebar-nav-link active">
+            <span class="nav-icon">▪</span>
+            <span>Home</span>
+        </a>
+        <a href="#" class="sidebar-nav-link">
+            <span class="nav-icon">▪</span>
+            <span class="nav-label">Filmes</span>
+            <span class="nav-count">42</span>
+        </a>
+        <a href="#" class="sidebar-nav-link">
+            <span class="nav-icon">▪</span>
+            <span class="nav-label">Games</span>
+            <span class="nav-count">38</span>
+        </a>
+        <a href="#" class="sidebar-nav-link">
+            <span class="nav-icon">▪</span>
+            <span class="nav-label">Animes</span>
+            <span class="nav-count">35</span>
+        </a>
+        <a href="#" class="sidebar-nav-link">
+            <span class="nav-icon">▪</span>
+            <span class="nav-label">HQs</span>
+            <span class="nav-count">28</span>
+        </a>
+        
+        <div class="sidebar-divider"></div>
+        
+        <a href="#" class="sidebar-nav-link">
+            <span class="nav-icon">▪</span>
+            <span class="nav-label">Buscar</span>
+        </a>
+        
+        <a href="about.html" class="sidebar-nav-link">
+            <span class="nav-icon">▪</span>
+            <span class="nav-label">Sobre</span>
+        </a>
+    </nav>
+    
+    <div class="sidebar-divider"></div>
+
+    <div class="sidebar-social">
+        <h4 class="sidebar-widget-title">REDES SOCIAIS</h4>
+        <div class="social-links">
+            <a href="https://instagram.com/2nerds" target="_blank" rel="noopener" class="social-link">📷</a>
+            <a href="https://youtube.com/@2nerds" target="_blank" rel="noopener" class="social-link">▶️</a>
+            <a href="https://twitter.com/2nerds" target="_blank" rel="noopener" class="social-link">🐦</a>
+            <a href="https://discord.gg/2nerds" target="_blank" rel="noopener" class="social-link">💬</a>
+        </div>
+    </div>
+
+    <div class="sidebar-footer">
+        <p>&copy; 2026 2 Nerds</p>
+        <p>Cultura Pop</p>
+    </div>
+</aside>
+
+<!-- Mobile Toggle -->
+<button class="sidebar-toggle" id="sidebarToggle" onclick="toggleSidebar()">☰</button>
+
+<!-- Page Wrapper -->
+<div class="page-wrapper">
+    
+    <!-- Hero Compacto -->
+    <section class="hero-compact">
+        <div class="container">
+            <div class="hero-content-simple">
+                <h1>As últimas notícias de <span class="hero-highlight">cultura pop</span></h1>
+                <p>Cobertura completa de filmes, games, animes e HQs. Informação verificada por quem entende do assunto.</p>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Layout Principal -->
+    <section class="portal-main-layout">
+        <div class="container">
+            <div class="portal-grid">
+                
+                <!-- CONTEÚDO PRINCIPAL -->
+                <div class="main-content-area">
+                    
+                    <!-- Featured -->
+                    <div class="featured-section">
+                        <article class="featured-main">
+                            <img src="https://via.placeholder.com/800x400/1a1a1a/ffffff?text=GTA+6" 
+                                 alt="GTA 6" 
+                                 class="featured-main-image">
+                            <div class="featured-main-content">
+                                <span class="featured-main-category">GAMES</span>
+                                <h2 class="featured-main-title">
+                                    GTA 6: Rockstar revela primeiras imagens oficiais e data de lançamento
+                                </h2>
+                                <p class="featured-main-summary">
+                                    Após anos de especulação, a Rockstar Games finalmente confirmou o tão esperado Grand Theft Auto VI.
+                                </p>
+                                <div class="featured-main-meta">
+                                    <span>Há 2 horas</span>
+                                    <span>•</span>
+                                    <span>15.234 views</span>
+                                </div>
+                            </div>
+                        </article>
+                        
+                        <div style="display: flex; flex-direction: column; gap: 1rem;">
+                            <article class="featured-main" style="display: flex; flex-direction: row; padding: 1rem; gap: 1rem;">
+                                <img src="https://via.placeholder.com/100/1a1a1a/ffffff" style="width: 100px; height: 100px; border-radius: 8px;">
+                                <div>
+                                    <span style="font-size: 0.7rem; color: var(--color-yellow); font-weight: 700;">FILMES</span>
+                                    <h3 style="font-size: 0.95rem; font-weight: 700; line-height: 1.3; margin-bottom: 0.5rem;">Dune 3 já tem data de estreia confirmada pela Warner</h3>
+                                    <span style="font-size: 0.75rem; color: var(--text-muted);">Há 3h • 8.1K views</span>
+                                </div>
+                            </article>
+                            
+                            <article class="featured-main" style="display: flex; flex-direction: row; padding: 1rem; gap: 1rem;">
+                                <img src="https://via.placeholder.com/100/1a1a1a/ffffff" style="width: 100px; height: 100px; border-radius: 8px;">
+                                <div>
+                                    <span style="font-size: 0.7rem; color: var(--color-yellow); font-weight: 700;">ANIMES</span>
+                                    <h3 style="font-size: 0.95rem; font-weight: 700; line-height: 1.3; margin-bottom: 0.5rem;">One Piece: episódio 1100 quebra recordes</h3>
+                                    <span style="font-size: 0.75rem; color: var(--text-muted);">Há 5h • 6.8K views</span>
+                                </div>
+                            </article>
+                        </div>
+                    </div>
+                    
+                    <!-- Grid de Notícias -->
+                    <div class="news-grid-3col">
+                        <article class="news-card-compact">
+                            <img src="https://via.placeholder.com/400x180/1a1a1a/ffffff" class="news-card-compact-image">
+                            <div class="news-card-compact-content">
+                                <div class="news-card-compact-category">GAMES</div>
+                                <h3 class="news-card-compact-title">Hollow Knight Silksong finalmente ganha trailer</h3>
+                            </div>
+                        </article>
+                        
+                        <article class="news-card-compact">
+                            <img src="https://via.placeholder.com/400x180/1a1a1a/ffffff" class="news-card-compact-image">
+                            <div class="news-card-compact-content">
+                                <div class="news-card-compact-category">FILMES</div>
+                                <h3 class="news-card-compact-title">Deadpool 4 já está em desenvolvimento</h3>
+                            </div>
+                        </article>
+                        
+                        <article class="news-card-compact">
+                            <img src="https://via.placeholder.com/400x180/1a1a1a/ffffff" class="news-card-compact-image">
+                            <div class="news-card-compact-content">
+                                <div class="news-card-compact-category">ANIMES</div>
+                                <h3 class="news-card-compact-title">Attack on Titan terá filme live-action</h3>
+                            </div>
+                        </article>
+                    </div>
+                    
+                </div>
+                
+                <!-- SIDEBAR -->
+                <aside class="sidebar">
+                    <div class="sidebar-widget">
+                        <h3 class="sidebar-widget-title">🔥 EM ALTA</h3>
+                        <div class="trending-list">
+                            <a href="#" class="trending-item">
+                                <div class="trending-number">1</div>
+                                <div class="trending-content">
+                                    <div class="trending-content-title">GTA 6: Rockstar revela primeiras imagens</div>
+                                    <div class="trending-content-meta">Games • Há 2h</div>
+                                </div>
+                            </a>
+                            <a href="#" class="trending-item">
+                                <div class="trending-number">2</div>
+                                <div class="trending-content">
+                                    <div class="trending-content-title">Dune 3 já tem data de estreia</div>
+                                    <div class="trending-content-meta">Filmes • Há 3h</div>
+                                </div>
+                            </a>
+                            <a href="#" class="trending-item">
+                                <div class="trending-number">3</div>
+                                <div class="trending-content">
+                                    <div class="trending-content-title">One Piece: episódio 1100 quebra recordes</div>
+                                    <div class="trending-content-meta">Animes • Há 5h</div>
+                                </div>
+                            </a>
+                        </div>
+                    </div>
+                    
+                    <div class="sidebar-widget">
+                        <h3 class="sidebar-widget-title">📂 CATEGORIAS</h3>
+                        <div style="display: flex; flex-direction: column; gap: 0.5rem;">
+                            <a href="#" style="padding: 0.75rem; background: rgba(0,0,0,0.2); border-radius: 8px; border-left: 3px solid #e74c3c; display: flex; justify-content: space-between; align-items: center;">
+                                <span>🎬 Filmes</span>
+                                <span style="color: var(--color-yellow); font-weight: 700;">42</span>
+                            </a>
+                            <a href="#" style="padding: 0.75rem; background: rgba(0,0,0,0.2); border-radius: 8px; border-left: 3px solid #3498db; display: flex; justify-content: space-between; align-items: center;">
+                                <span>🎮 Games</span>
+                                <span style="color: var(--color-yellow); font-weight: 700;">38</span>
+                            </a>
+                            <a href="#" style="padding: 0.75rem; background: rgba(0,0,0,0.2); border-radius: 8px; border-left: 3px solid #f39c12; display: flex; justify-content: space-between; align-items: center;">
+                                <span>⚡ Animes</span>
+                                <span style="color: var(--color-yellow); font-weight: 700;">35</span>
+                            </a>
+                            <a href="#" style="padding: 0.75rem; background: rgba(0,0,0,0.2); border-radius: 8px; border-left: 3px solid #9b59b6; display: flex; justify-content: space-between; align-items: center;">
+                                <span>💥 HQs</span>
+                                <span style="color: var(--color-yellow); font-weight: 700;">28</span>
+                            </a>
+                        </div>
+                    </div>
+                </aside>
+                
+            </div>
+        </div>
+    </section>
+    
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <p>&copy; 2026 2 Nerds. Todos os direitos reservados.</p>
+                <p style="font-size: 0.85rem; margin-top: 1rem;">Portal de notícias de cultura pop</p>
+            </div>
+        </div>
+    </footer>
+    
+</div>
+
+<script>
+function toggleSidebar() {
+    const sidebar = document.getElementById('mainSidebar');
+    sidebar.classList.toggle('active');
+}
+</script>
+
+</body>
+</html>

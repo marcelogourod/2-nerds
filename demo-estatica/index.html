@@ -1,0 +1,463 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>2 Nerds - Portal Pop Culture</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="container">
+            <div class="header-content">
+                <!-- Logo -->
+                <a href="index.html" class="logo">
+                    <img src="../logo.png" alt="2 Nerds Logo">
+                </a>
+                
+                <!-- Mobile menu toggle -->
+                <button class="menu-toggle" id="menuToggle" aria-label="Toggle menu">
+                    ☰
+                </button>
+                
+                <!-- Navigation -->
+                <nav class="nav" id="mainNav">
+                    <a href="index.html" class="nav-link active">Home</a>
+                    <a href="categoria-filmes.html" class="nav-link">🎬 Filmes</a>
+                    <a href="categoria-games.html" class="nav-link">🎮 Games</a>
+                    <a href="#" class="nav-link">⚡ Animes</a>
+                    <a href="#" class="nav-link">💥 HQs</a>
+                    <a href="#" class="nav-link" aria-label="Buscar">🔍</a>
+                </nav>
+            </div>
+        </div>
+    </header>
+    
+    <!-- Main Content -->
+    <main>
+        <!-- Welcome Hero com Mascotes -->
+        <section class="welcome-hero">
+            <div class="container">
+                <div class="welcome-grid">
+                    <!-- Lado Esquerdo: Conteúdo -->
+                    <div class="welcome-left">
+                        <div class="welcome-text">
+                            <h2>Bem-vindo aos 2 Nerds! 🎮</h2>
+                        </div>
+                        
+                        <!-- CTA Buttons -->
+                        <div class="cta-buttons">
+                            <a href="categoria-games.html" class="btn-cta games">
+                                <span class="icon">🎮</span>
+                                <span class="text">Explorar Games</span>
+                            </a>
+                            <a href="#" class="btn-cta filmes">
+                                <span class="icon">🎬</span>
+                                <span class="text">Ver Filmes</span>
+                            </a>
+                            <a href="#trending" class="btn-cta trending">
+                                <span class="icon">🔥</span>
+                                <span class="text">Trending Agora</span>
+                            </a>
+                        </div>
+                    </div>
+                    
+                    <!-- Lado Direito: Mascotes -->
+                    <div class="welcome-right">
+                        <img src="../mascotes.png" alt="Os 2 Nerds" class="mascots-image">
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Stats & Categories Section -->
+        <section class="info-section">
+            <div class="container">
+                <!-- Stats Bar -->
+                <div class="stats-bar">
+                    <div class="stat">
+                        <span class="stat-number">150+</span>
+                        <span class="stat-label">Notícias</span>
+                    </div>
+                    <div class="stat-divider"></div>
+                    <div class="stat">
+                        <span class="stat-number">95%</span>
+                        <span class="stat-label">Verificadas</span>
+                    </div>
+                    <div class="stat-divider"></div>
+                    <div class="stat">
+                        <span class="stat-number">10K+</span>
+                        <span class="stat-label">Leitores</span>
+                    </div>
+                    <div class="stat-divider"></div>
+                    <div class="stat">
+                        <span class="stat-number">20</span>
+                        <span class="stat-label">Hoje</span>
+                    </div>
+                </div>
+                
+                <!-- Category Quick Links -->
+                <div class="quick-categories">
+                    <a href="#" class="category-card" style="--category-color: #e74c3c">
+                        <span class="category-icon">🎬</span>
+                        <span class="category-name">Filmes</span>
+                        <span class="category-count">42 posts</span>
+                    </a>
+                    <a href="categoria-games.html" class="category-card" style="--category-color: #3498db">
+                        <span class="category-icon">🎮</span>
+                        <span class="category-name">Games</span>
+                        <span class="category-count">38 posts</span>
+                    </a>
+                    <a href="#" class="category-card" style="--category-color: #f39c12">
+                        <span class="category-icon">⚡</span>
+                        <span class="category-name">Animes</span>
+                        <span class="category-count">35 posts</span>
+                    </a>
+                    <a href="#" class="category-card" style="--category-color: #9b59b6">
+                        <span class="category-icon">💥</span>
+                        <span class="category-name">HQs</span>
+                        <span class="category-count">28 posts</span>
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <!-- Hero Section -->
+        <section class="hero">
+            <img src="../banner.png" 
+                 alt="Batman 2" 
+                 class="hero-image"
+                 loading="eager">
+            <div class="hero-overlay"></div>
+            <div class="container hero-content">
+                <span class="hero-category" style="background: #e74c3c">
+                    🎬 Filmes
+                </span>
+                
+                <span class="badge badge-confirmed">✓ CONFIRMADO</span>
+                
+                <h1 class="hero-title">
+                    <a href="post-batman.html" style="color: inherit;">
+                        Batman 2 é oficialmente confirmado pela Warner Bros
+                    </a>
+                </h1>
+                
+                <p class="hero-tldr">
+                    Matt Reeves retorna para dirigir a sequência do sucesso de 2022, com Robert Pattinson de volta como o Cavaleiro das Trevas
+                </p>
+                
+                <div class="hero-meta">
+                    <span>⏰ 2h atrás</span>
+                    <span>👁️ 1,523 visualizações</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- Trending Section -->
+        <section class="section">
+            <div class="container">
+                <div class="section-header">
+                    <h2 class="section-title">
+                        🔥 Trending Agora
+                    </h2>
+                    <span style="color: var(--text-muted); font-size: 0.875rem;">
+                        Últimas 12h
+                    </span>
+                </div>
+                
+                <div class="cards-grid">
+                    <!-- Card 1 - GTA 6 -->
+                    <article class="card">
+                        <a href="post-gta6.html" class="card-image">
+                            <img src="../assets/images/default-thumb.jpg" 
+                                 alt="GTA 6"
+                                 loading="lazy">
+                            <span class="card-category" style="background: #3498db">
+                                🎮 Games
+                            </span>
+                            <div class="card-badge">
+                                <span class="badge badge-confirmed">✓ CONFIRMADO</span>
+                            </div>
+                        </a>
+                        
+                        <div class="card-content">
+                            <h3 class="card-title">
+                                <a href="post-gta6.html">
+                                    GTA 6 ganha trailer oficial e data de lançamento
+                                </a>
+                            </h3>
+                            
+                            <p class="card-excerpt">
+                                Rockstar Games finalmente revelou Grand Theft Auto VI com trailer cinematográfico e janela de lançamento para 2025
+                            </p>
+                            
+                            <div class="card-meta">
+                                <div class="card-author">
+                                    <img src="../assets/images/leandro.png" 
+                                         alt="Leandro" 
+                                         class="card-author-avatar"
+                                         title="Leandro">
+                                    <span>Leandro</span>
+                                </div>
+                                <div class="card-stats">
+                                    <span>⏰ 5h atrás</span>
+                                    <span>👁️ 5,672</span>
+                                </div>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- Card 2 - Quarteto Fantástico -->
+                    <article class="card">
+                        <a href="#" class="card-image">
+                            <img src="../assets/images/default-thumb.jpg" 
+                                 alt="Quarteto Fantástico"
+                                 loading="lazy">
+                            <span class="card-category" style="background: #e74c3c">
+                                🎬 Filmes
+                            </span>
+                            <div class="card-badge">
+                                <span class="badge badge-confirmed">✓ CONFIRMADO</span>
+                            </div>
+                        </a>
+                        
+                        <div class="card-content">
+                            <h3 class="card-title">
+                                <a href="#">
+                                    Quarteto Fantástico da Marvel revela elenco completo
+                                </a>
+                            </h3>
+                            
+                            <p class="card-excerpt">
+                                Pedro Pascal, Vanessa Kirby, Joseph Quinn e Ebon Moss-Bachrach confirmados como novo Quarteto Fantástico do MCU
+                            </p>
+                            
+                            <div class="card-meta">
+                                <div class="card-author">
+                                    <img src="../assets/images/marcelo.png" 
+                                         alt="Marcelo" 
+                                         class="card-author-avatar"
+                                         title="Marcelo">
+                                    <span>Marcelo</span>
+                                </div>
+                                <div class="card-stats">
+                                    <span>⏰ 2h atrás</span>
+                                    <span>👁️ 2,341</span>
+                                </div>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- Card 3 - Switch 2 -->
+                    <article class="card">
+                        <a href="#" class="card-image">
+                            <img src="../assets/images/default-thumb.jpg" 
+                                 alt="Nintendo Switch 2"
+                                 loading="lazy">
+                            <span class="card-category" style="background: #3498db">
+                                🎮 Games
+                            </span>
+                            <div class="card-badge">
+                                <span class="badge badge-rumor">⚠ RUMOR</span>
+                            </div>
+                        </a>
+                        
+                        <div class="card-content">
+                            <h3 class="card-title">
+                                <a href="#">
+                                    Nintendo Switch 2: especificações técnicas vazam online
+                                </a>
+                            </h3>
+                            
+                            <p class="card-excerpt">
+                                Documentos supostamente internos revelam hardware mais potente com suporte a 4K e retrocompatibilidade
+                            </p>
+                            
+                            <div class="card-meta">
+                                <div class="card-author">
+                                    <img src="../assets/images/leandro.png" 
+                                         alt="Leandro" 
+                                         class="card-author-avatar"
+                                         title="Leandro">
+                                    <span>Leandro</span>
+                                </div>
+                                <div class="card-stats">
+                                    <span>⏰ 8h atrás</span>
+                                    <span>👁️ 3,421</span>
+                                </div>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- Card 4 - One Piece -->
+                    <article class="card">
+                        <a href="#" class="card-image">
+                            <img src="../assets/images/default-thumb.jpg" 
+                                 alt="One Piece"
+                                 loading="lazy">
+                            <span class="card-category" style="background: #f39c12">
+                                ⚡ Animes
+                            </span>
+                            <div class="card-badge">
+                                <span class="badge badge-confirmed">✓ CONFIRMADO</span>
+                            </div>
+                        </a>
+                        
+                        <div class="card-content">
+                            <h3 class="card-title">
+                                <a href="#">
+                                    One Piece entra em sua saga final confirmada por Oda
+                                </a>
+                            </h3>
+                            
+                            <p class="card-excerpt">
+                                Criador Eiichiro Oda anuncia que o mangá mais longo da história entrará em sua arc final, com conclusão prevista em 3-5 anos
+                            </p>
+                            
+                            <div class="card-meta">
+                                <div class="card-author">
+                                    <img src="../assets/images/marcelo.png" 
+                                         alt="Marcelo" 
+                                         class="card-author-avatar"
+                                         title="Marcelo">
+                                    <span>Marcelo</span>
+                                </div>
+                                <div class="card-stats">
+                                    <span>⏰ 1d atrás</span>
+                                    <span>👁️ 4,521</span>
+                                </div>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- Card 5 - Superman -->
+                    <article class="card">
+                        <a href="#" class="card-image">
+                            <img src="../assets/images/default-thumb.jpg" 
+                                 alt="Superman"
+                                 loading="lazy">
+                            <span class="card-category" style="background: #9b59b6">
+                                💥 HQs
+                            </span>
+                            <div class="card-badge">
+                                <span class="badge badge-confirmed">✓ CONFIRMADO</span>
+                            </div>
+                        </a>
+                        
+                        <div class="card-content">
+                            <h3 class="card-title">
+                                <a href="#">
+                                    James Gunn revela primeiros detalhes de Superman: Legacy
+                                </a>
+                            </h3>
+                            
+                            <p class="card-excerpt">
+                                Novo filme do Homem de Aço será "humanizado e esperançoso", focando em Clark Kent repórter
+                            </p>
+                            
+                            <div class="card-meta">
+                                <div class="card-author">
+                                    <img src="../assets/images/marcelo.png" 
+                                         alt="Marcelo" 
+                                         class="card-author-avatar"
+                                         title="Marcelo">
+                                    <span>Marcelo</span>
+                                </div>
+                                <div class="card-stats">
+                                    <span>⏰ 3h atrás</span>
+                                    <span>👁️ 3,845</span>
+                                </div>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- Card 6 - Spider-Man -->
+                    <article class="card">
+                        <a href="#" class="card-image">
+                            <img src="../assets/images/default-thumb.jpg" 
+                                 alt="Spider-Man"
+                                 loading="lazy">
+                            <span class="card-category" style="background: #9b59b6">
+                                💥 HQs
+                            </span>
+                            <div class="card-badge">
+                                <span class="badge badge-confirmed">✓ CONFIRMADO</span>
+                            </div>
+                        </a>
+                        
+                        <div class="card-content">
+                            <h3 class="card-title">
+                                <a href="#">
+                                    Novo acordo Marvel-Sony: 3 filmes do Aranha confirmados
+                                </a>
+                            </h3>
+                            
+                            <p class="card-excerpt">
+                                Disney e Sony renovam parceria para manter Spider-Man no MCU até pelo menos 2028
+                            </p>
+                            
+                            <div class="card-meta">
+                                <div class="card-author">
+                                    <img src="../assets/images/leandro.png" 
+                                         alt="Leandro" 
+                                         class="card-author-avatar"
+                                         title="Leandro">
+                                    <span>Leandro</span>
+                                </div>
+                                <div class="card-stats">
+                                    <span>⏰ 4h atrás</span>
+                                    <span>👁️ 4,234</span>
+                                </div>
+                            </div>
+                        </div>
+                    </article>
+                </div>
+            </div>
+        </section>
+    </main>
+    
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h4>Sobre o 2 Nerds</h4>
+                    <p style="color: var(--text-secondary); font-size: 0.875rem;">
+                        Portal de cultura pop com as últimas notícias de filmes, games, animes e HQs. 
+                        Informação verificada, sem rumores ou clickbait.
+                    </p>
+                </div>
+                
+                <div class="footer-section">
+                    <h4>Categorias</h4>
+                    <ul class="footer-links">
+                        <li><a href="#">🎬 Filmes</a></li>
+                        <li><a href="#">🎮 Games</a></li>
+                        <li><a href="#">⚡ Animes</a></li>
+                        <li><a href="#">💥 HQs</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-section">
+                    <h4>Redes Sociais</h4>
+                    <ul class="footer-links">
+                        <li><a href="#" target="_blank">📷 Instagram</a></li>
+                        <li><a href="#" target="_blank">▶️ YouTube</a></li>
+                        <li><a href="#" target="_blank">🐦 Twitter</a></li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <p>&copy; 2026 2 Nerds. Todos os direitos reservados.</p>
+                <p style="margin-top: 0.5rem; font-size: 0.75rem;">
+                    Demo MVP 2026 - Portal Pop Culture + Agente Multicanal
+                </p>
+            </div>
+        </div>
+    </footer>
+    
+    <script src="main.js"></script>
+</body>
+</html>

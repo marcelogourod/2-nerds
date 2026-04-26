@@ -1,0 +1,74 @@
+# 2 Nerds - Git Ignore
+
+# Environment
+.env
+.env.local
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+venv/
+ENV/
+env/
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+
+# Logs
+*.log
+agent/logs/*.log
+portal/logs/*.log
+
+# Cache
+cache/
+*.cache
+.pytest_cache/
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Generated assets (optional - descomente se não quiser versionar)
+# assets/images/carousels/
+# assets/videos/shorts/
+
+# Uploads
+assets/images/uploads/
+
+# Temporary files
+tmp/
+temp/
+*.tmp
+
+# Database backups
+*.sql.gz
+*.sql.bak
+
+# Node modules (se adicionar frontend build no futuro)
+node_modules/
+package-lock.json
+
+# Playwright
+.playwright/

@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Games - 2 Nerds</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        .category-header {
+            background: var(--bg-secondary);
+            padding: var(--spacing-xl) 0;
+            margin-bottom: var(--spacing-xl);
+            border-bottom: 3px solid #3498db;
+        }
+        .category-title {
+            font-size: 2.5rem;
+            display: flex;
+            align-items: center;
+            gap: var(--spacing-sm);
+            margin-bottom: var(--spacing-sm);
+        }
+        .category-description {
+            color: var(--text-secondary);
+            font-size: 1.125rem;
+        }
+        .category-stats {
+            display: flex;
+            gap: var(--spacing-lg);
+            margin-top: var(--spacing-md);
+            color: var(--text-muted);
+            font-size: 0.875rem;
+        }
+        @media (max-width: 768px) {
+            .category-title {
+                font-size: 1.75rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="container">
+            <div class="header-content">
+                <!-- Logo -->
+                <a href="index.html" class="logo">
+                    <img src="../logo.png" alt="2 Nerds Logo">
+                </a>
+                
+                <button class="menu-toggle" id="menuToggle">☰</button>
+                
+                <nav class="nav" id="mainNav">
+                    <a href="index.html" class="nav-link">Home</a>
+                    <a href="#" class="nav-link">🎬 Filmes</a>
+                    <a href="categoria-games.html" class="nav-link active">🎮 Games</a>
+                    <a href="#" class="nav-link">⚡ Animes</a>
+                    <a href="#" class="nav-link">💥 HQs</a>
+                    <a href="#" class="nav-link">🔍</a>
+                </nav>
+            </div>
+        </div>
+    </header>
+    
+    <main>
+        <header class="category-header">
+            <div class="container">
+                <h1 class="category-title">
+                    🎮 Games
+                </h1>
+                
+                <p class="category-description">
+                    Jogos, patches, lançamentos e e-sports
+                </p>
+                
+                <div class="category-stats">
+                    <span>📰 3 posts</span>
+                    <span>📄 Página 1 de 1</span>
+                </div>
+            </div>
+        </header>
+
+        <section class="section">
+            <div class="container">
+                <div class="cards-grid">
+                    <!-- GTA 6 -->
+                    <article class="card">
+                        <a href="post-gta6.html" class="card-image">
+                            <img src="../assets/images/default-thumb.jpg" alt="GTA 6" loading="lazy">
+                            <div class="card-badge">
+                                <span class="badge badge-confirmed">✓ CONFIRMADO</span>
+                            </div>
+                        </a>
+                        <div class="card-content">
+                            <h3 class="card-title">
+                                <a href="post-gta6.html">GTA 6 ganha trailer oficial e data de lançamento</a>
+                            </h3>
+                            <p class="card-excerpt">
+                                Rockstar Games finalmente revelou Grand Theft Auto VI com trailer cinematográfico e janela de lançamento para 2025
+                            </p>
+                            <div class="card-meta">
+                                <div class="card-author">
+                                    <img src="../assets/images/leandro.png" alt="Leandro" class="card-author-avatar" title="Leandro">
+                                    <span>Leandro</span>
+                                </div>
+                                <div class="card-stats">
+                                    <span>⏰ 5h atrás</span>
+                                    <span>👁️ 5,672</span>
+                                </div>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- Switch 2 -->
+                    <article class="card">
+                        <a href="#" class="card-image">
+                            <img src="../assets/images/default-thumb.jpg" alt="Nintendo Switch 2" loading="lazy">
+                            <div class="card-badge">
+                                <span class="badge badge-rumor">⚠ RUMOR</span>
+                            </div>
+                        </a>
+                        <div class="card-content">
+                            <h3 class="card-title">
+                                <a href="#">Nintendo Switch 2: especificações técnicas vazam online</a>
+                            </h3>
+                            <p class="card-excerpt">
+                                Documentos supostamente internos revelam hardware mais potente com suporte a 4K e retrocompatibilidade
+                            </p>
+                            <div class="card-meta">
+                                <div class="card-author">
+                                    <img src="../assets/images/leandro.png" alt="Leandro" class="card-author-avatar" title="Leandro">
+                                    <span>Leandro</span>
+                                </div>
+                                <div class="card-stats">
+                                    <span>⏰ 8h atrás</span>
+                                    <span>👁️ 3,421</span>
+                                </div>
+                            </div>
+                        </div>
+                    </article>
+                </div>
+            </div>
+        </section>
+    </main>
+    
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h4>Sobre o 2 Nerds</h4>
+                    <p style="color: var(--text-secondary); font-size: 0.875rem;">
+                        Portal de cultura pop com as últimas notícias de filmes, games, animes e HQs.
+                    </p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2026 2 Nerds. Todos os direitos reservados.</p>
+            </div>
+        </div>
+    </footer>
+    
+    <script src="main.js"></script>
+</body>
+</html>

@@ -1,0 +1,1125 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="2 Nerds - Portal de cultura pop: filmes, games, animes e HQs">
+    <title>2 Nerds - Portal Pop Culture</title>
+    <link rel="icon" type="image/png" href="../favicon.png">
+    
+    <style>
+        /* ============================================================
+           BASE & RESET
+           ============================================================ */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            /* Cores principais */
+            --color-black: #0a0a0a;
+            --color-dark: #1a1a1a;
+            --color-darker: #121212;
+            --color-red: #e74c3c;
+            --color-red-dark: #c0392b;
+            --color-yellow: #f1c40f;
+            --color-yellow-dark: #d4a817;
+            
+            /* Textos */
+            --text-primary: #ffffff;
+            --text-secondary: #b0b0b0;
+            --text-muted: #707070;
+            
+            /* Backgrounds - VERSÃO MAIS CLARA */
+            --bg-primary: #1a1a1a;        /* Cinza escuro ao invés de preto */
+            --bg-secondary: #242424;       /* Mais claro para contraste */
+            --bg-card: #2a2a2a;           /* Cards mais claros */
+            --bg-card-hover: #323232;     /* Hover ainda mais claro */
+            
+            /* Shadows */
+            --shadow-sm: 0 2px 4px rgba(0, 0, 0, 0.3);
+            --shadow-md: 0 4px 8px rgba(0, 0, 0, 0.4);
+            --shadow-lg: 0 8px 16px rgba(0, 0, 0, 0.5);
+            --shadow-xl: 0 12px 24px rgba(0, 0, 0, 0.6);
+            
+            /* Spacing */
+            --spacing-xs: 0.5rem;
+            --spacing-sm: 1rem;
+            --spacing-md: 1.5rem;
+            --spacing-lg: 2rem;
+            --spacing-xl: 3rem;
+            --spacing-xxl: 4rem;
+            
+            /* Border radius */
+            --radius-sm: 4px;
+            --radius-md: 8px;
+            --radius-lg: 12px;
+            --radius-xl: 16px;
+            
+            /* Transitions */
+            --transition-fast: 150ms ease;
+            --transition-base: 250ms ease;
+            --transition-slow: 400ms ease;
+            
+            /* Container */
+            --container-max: 1280px;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+            background: linear-gradient(180deg, #1a1a1a 0%, #242424 100%);
+            color: var(--text-primary);
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: var(--container-max);
+            margin: 0 auto;
+            padding: 0 1.5rem;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        img {
+            max-width: 100%;
+            height: auto;
+            display: block;
+        }
+
+        /* ============================================================
+           HEADER
+           ============================================================ */
+        .header {
+            background: rgba(26, 26, 26, 0.95);
+            backdrop-filter: blur(10px);
+            padding: 1rem 0;
+            border-bottom: 2px solid var(--color-yellow);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 4px 16px rgba(0, 0, 0, 0.3);
+        }
+
+        .header-content {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .logo img {
+            height: 60px;
+            width: auto;
+        }
+
+        .nav {
+            display: flex;
+            gap: var(--spacing-lg);
+            align-items: center;
+        }
+
+        .nav-link {
+            font-weight: 600;
+            font-size: 0.95rem;
+            color: var(--text-primary);
+            transition: color var(--transition-fast);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .nav-link:hover, .nav-link.active {
+            color: var(--color-yellow);
+        }
+
+        /* ============================================================
+           HERO COMPACTO
+           ============================================================ */
+        .hero-compact {
+            background: linear-gradient(135deg, #242424 0%, #2a2a2a 100%);
+            border-bottom: 3px solid var(--color-yellow);
+            padding: var(--spacing-sm) 0;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero-compact::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: 
+                radial-gradient(circle at 30% 50%, rgba(231, 76, 60, 0.08) 0%, transparent 60%),
+                radial-gradient(circle at 70% 50%, rgba(241, 196, 15, 0.08) 0%, transparent 60%);
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 1;
+            display: grid;
+            grid-template-columns: 1fr 400px;
+            gap: var(--spacing-xxl);
+            align-items: center;
+        }
+
+        .hero-text-block {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .hero-text-block h1 {
+            font-size: 2rem;
+            font-weight: 700;
+            line-height: 1.2;
+            margin-bottom: var(--spacing-sm);
+            color: var(--text-primary);
+        }
+
+        .hero-text-block .hero-highlight {
+            color: var(--color-yellow);
+            font-weight: 900;
+        }
+
+        .hero-text-block p {
+            font-size: 1.05rem;
+            color: var(--text-secondary);
+            line-height: 1.6;
+            max-width: 500px;
+        }
+
+        .hero-mascot-container {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .hero-meta {
+            display: flex;
+            align-items: center;
+            gap: var(--spacing-lg);
+            margin-top: var(--spacing-md);
+            font-size: 0.9rem;
+            color: var(--text-muted);
+        }
+
+        .hero-meta-item {
+            display: flex;
+            align-items: center;
+            gap: var(--spacing-xs);
+        }
+
+        .hero-meta-number {
+            font-weight: 700;
+            color: var(--color-yellow);
+        }
+
+        .hero-mascot-small {
+            width: 100%;
+            height: auto;
+            max-width: 380px;
+            animation: float-subtle 4s ease-in-out infinite;
+            filter: drop-shadow(0 8px 24px rgba(0, 0, 0, 0.6))
+                    drop-shadow(0 0 30px rgba(241, 196, 15, 0.15));
+            opacity: 0.95;
+        }
+
+        @keyframes float-subtle {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-8px); }
+        }
+
+        /* ============================================================
+           LAYOUT PRINCIPAL: GRID + SIDEBAR
+           ============================================================ */
+        .portal-main-layout {
+            padding: var(--spacing-xxl) 0;
+            background: #1e1e1e;
+        }
+
+        .portal-grid {
+            display: grid;
+            grid-template-columns: 1fr 350px;
+            gap: var(--spacing-xl);
+            align-items: start;
+        }
+
+        .main-content-area {
+            display: flex;
+            flex-direction: column;
+            gap: var(--spacing-xl);
+        }
+
+        /* ============================================================
+           DESTAQUE PRINCIPAL
+           ============================================================ */
+        .featured-section {
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            gap: var(--spacing-lg);
+            margin-bottom: var(--spacing-xl);
+        }
+
+        .featured-main {
+            position: relative;
+            background: var(--bg-card);
+            border-radius: var(--radius-lg);
+            overflow: hidden;
+            transition: transform var(--transition-base);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+        }
+
+        .featured-main:hover {
+            transform: translateY(-4px);
+            box-shadow: var(--shadow-xl);
+        }
+
+        .featured-main-image {
+            width: 100%;
+            height: 400px;
+            object-fit: cover;
+        }
+
+        .featured-main-content {
+            padding: var(--spacing-lg);
+        }
+
+        .featured-main-category {
+            display: inline-block;
+            padding: 0.4rem 0.8rem;
+            background: var(--color-yellow);
+            color: var(--color-black);
+            font-size: 0.75rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            border-radius: var(--radius-sm);
+            margin-bottom: var(--spacing-sm);
+        }
+
+        .featured-main-title {
+            font-size: 1.75rem;
+            font-weight: 800;
+            line-height: 1.2;
+            margin-bottom: var(--spacing-sm);
+            color: var(--text-primary);
+        }
+
+        .featured-main-title:hover {
+            color: var(--color-yellow);
+        }
+
+        .featured-main-summary {
+            font-size: 0.95rem;
+            color: var(--text-secondary);
+            line-height: 1.6;
+            margin-bottom: var(--spacing-md);
+        }
+
+        .featured-main-meta {
+            display: flex;
+            align-items: center;
+            gap: var(--spacing-md);
+            font-size: 0.85rem;
+            color: var(--text-muted);
+        }
+
+        .featured-main-meta img {
+            width: 24px;
+            height: 24px;
+            border-radius: 50%;
+            border: 2px solid var(--color-yellow);
+        }
+
+        .featured-secondary {
+            display: flex;
+            flex-direction: column;
+            gap: var(--spacing-md);
+        }
+
+        .featured-secondary-item {
+            background: var(--bg-card);
+            border-radius: var(--radius-md);
+            overflow: hidden;
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            transition: all var(--transition-base);
+            display: flex;
+            gap: var(--spacing-sm);
+            padding: var(--spacing-sm);
+            box-shadow: 0 2px 6px rgba(0, 0, 0, 0.15);
+        }
+
+        .featured-secondary-item:hover {
+            transform: translateX(4px);
+            border-color: var(--color-yellow);
+        }
+
+        .featured-secondary-image {
+            width: 100px;
+            height: 100px;
+            object-fit: cover;
+            border-radius: var(--radius-sm);
+            flex-shrink: 0;
+        }
+
+        .featured-secondary-content {
+            flex: 1;
+        }
+
+        .featured-secondary-category {
+            font-size: 0.7rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            color: var(--color-yellow);
+            margin-bottom: 0.25rem;
+        }
+
+        .featured-secondary-title {
+            font-size: 0.95rem;
+            font-weight: 700;
+            line-height: 1.3;
+            color: var(--text-primary);
+            margin-bottom: 0.25rem;
+        }
+
+        .featured-secondary-meta {
+            font-size: 0.75rem;
+            color: var(--text-muted);
+        }
+
+        /* ============================================================
+           GRID DE NOTÍCIAS (3 colunas)
+           ============================================================ */
+        .news-grid-3col {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: var(--spacing-lg);
+            margin-bottom: var(--spacing-xl);
+        }
+
+        .news-card-compact {
+            background: var(--bg-card);
+            border-radius: var(--radius-md);
+            overflow: hidden;
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            transition: all var(--transition-base);
+            box-shadow: 0 2px 6px rgba(0, 0, 0, 0.15);
+        }
+
+        .news-card-compact:hover {
+            transform: translateY(-4px);
+            border-color: rgba(241, 196, 15, 0.3);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .news-card-compact-image {
+            width: 100%;
+            height: 180px;
+            object-fit: cover;
+        }
+
+        .news-card-compact-content {
+            padding: var(--spacing-md);
+        }
+
+        .news-card-compact-category {
+            display: inline-block;
+            font-size: 0.7rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            color: var(--color-yellow);
+            margin-bottom: var(--spacing-xs);
+        }
+
+        .news-card-compact-title {
+            font-size: 1.05rem;
+            font-weight: 700;
+            line-height: 1.3;
+            margin-bottom: var(--spacing-xs);
+        }
+
+        .news-card-compact-title:hover {
+            color: var(--color-yellow);
+        }
+
+        .news-card-compact-meta {
+            display: flex;
+            align-items: center;
+            gap: var(--spacing-sm);
+            font-size: 0.8rem;
+            color: var(--text-muted);
+            margin-top: var(--spacing-sm);
+        }
+
+        .news-card-compact-meta img {
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            border: 1px solid var(--color-yellow);
+        }
+
+        /* ============================================================
+           CATEGORY BLOCKS
+           ============================================================ */
+        .category-block {
+            margin-bottom: var(--spacing-xxl);
+            padding: var(--spacing-xl);
+            background: rgba(255, 255, 255, 0.02);
+            border-radius: var(--radius-lg);
+        }
+
+        .category-block-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: var(--spacing-lg);
+            padding-bottom: var(--spacing-sm);
+            border-bottom: 3px solid var(--color-yellow);
+        }
+
+        .category-block-title {
+            font-size: 1.75rem;
+            font-weight: 900;
+            text-transform: uppercase;
+            color: var(--text-primary);
+            display: flex;
+            align-items: center;
+            gap: var(--spacing-sm);
+        }
+
+        .category-block-link {
+            font-size: 0.9rem;
+            font-weight: 700;
+            color: var(--color-yellow);
+            transition: color var(--transition-fast);
+        }
+
+        .category-block-link:hover {
+            color: var(--color-red);
+        }
+
+        /* ============================================================
+           SIDEBAR
+           ============================================================ */
+        .sidebar {
+            position: sticky;
+            top: var(--spacing-lg);
+            display: flex;
+            flex-direction: column;
+            gap: var(--spacing-lg);
+        }
+
+        .sidebar-widget {
+            background: var(--bg-card);
+            border-radius: var(--radius-lg);
+            padding: var(--spacing-lg);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            box-shadow: 0 2px 6px rgba(0, 0, 0, 0.15);
+        }
+
+        .sidebar-widget-title {
+            font-size: 1.1rem;
+            font-weight: 800;
+            text-transform: uppercase;
+            margin-bottom: var(--spacing-md);
+            padding-bottom: var(--spacing-sm);
+            border-bottom: 2px solid var(--color-yellow);
+            color: var(--text-primary);
+        }
+
+        /* Trending Widget */
+        .trending-list {
+            display: flex;
+            flex-direction: column;
+            gap: var(--spacing-md);
+        }
+
+        .trending-item {
+            display: flex;
+            gap: var(--spacing-sm);
+            transition: transform var(--transition-fast);
+        }
+
+        .trending-item:hover {
+            transform: translateX(4px);
+        }
+
+        .trending-number {
+            font-size: 1.5rem;
+            font-weight: 900;
+            color: var(--color-yellow);
+            line-height: 1;
+            width: 30px;
+            text-align: center;
+            flex-shrink: 0;
+        }
+
+        .trending-content {
+            flex: 1;
+        }
+
+        .trending-content-title {
+            font-size: 0.9rem;
+            font-weight: 700;
+            line-height: 1.3;
+            color: var(--text-primary);
+            margin-bottom: 0.25rem;
+        }
+
+        .trending-content-meta {
+            font-size: 0.75rem;
+            color: var(--text-muted);
+        }
+
+        /* Categories Widget */
+        .categories-widget-list {
+            display: flex;
+            flex-direction: column;
+            gap: var(--spacing-sm);
+        }
+
+        .category-widget-item {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: var(--spacing-sm);
+            background: rgba(0, 0, 0, 0.2);
+            border-radius: var(--radius-sm);
+            border-left: 3px solid transparent;
+            transition: all var(--transition-fast);
+        }
+
+        .category-widget-item:hover {
+            border-left-color: var(--color-yellow);
+            background: rgba(0, 0, 0, 0.4);
+            transform: translateX(4px);
+        }
+
+        .category-widget-name {
+            display: flex;
+            align-items: center;
+            gap: var(--spacing-xs);
+            font-weight: 600;
+            font-size: 0.9rem;
+        }
+
+        .category-widget-count {
+            font-size: 0.85rem;
+            font-weight: 700;
+            color: var(--color-yellow);
+        }
+
+        /* ============================================================
+           FOOTER
+           ============================================================ */
+        .footer {
+            background: linear-gradient(180deg, #1e1e1e 0%, #242424 100%);
+            padding: var(--spacing-xxl) 0 var(--spacing-lg);
+            border-top: 2px solid var(--color-yellow);
+            margin-top: var(--spacing-xxl);
+        }
+
+        .footer-content {
+            text-align: center;
+            color: var(--text-secondary);
+        }
+
+        .footer-logo {
+            max-width: 120px;
+            margin: 0 auto var(--spacing-lg);
+        }
+
+        /* ============================================================
+           RESPONSIVE
+           ============================================================ */
+        @media (max-width: 1024px) {
+            .portal-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .sidebar {
+                position: static;
+                display: grid;
+                grid-template-columns: repeat(2, 1fr);
+            }
+            
+            .news-grid-3col {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            
+            .featured-section {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .hero-content {
+                grid-template-columns: 1fr;
+            }
+            
+            .hero-mascot-small {
+                max-width: 300px;
+                margin: 0 auto;
+            }
+            
+            .news-grid-3col {
+                grid-template-columns: 1fr;
+            }
+            
+            .sidebar {
+                grid-template-columns: 1fr;
+            }
+            
+            .featured-main-image {
+                height: 250px;
+            }
+
+            .nav {
+                display: none;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<!-- Header -->
+<header class="header">
+    <div class="container">
+        <div class="header-content">
+            <a href="#" class="logo">
+                <img src="../logo.png" alt="2 Nerds Logo">
+            </a>
+            <nav class="nav">
+                <a href="#" class="nav-link active">Home</a>
+                <a href="#" class="nav-link">Filmes</a>
+                <a href="#" class="nav-link">Games</a>
+                <a href="#" class="nav-link">Animes</a>
+                <a href="#" class="nav-link">HQs</a>
+                <a href="#" class="nav-link">🔍</a>
+            </nav>
+        </div>
+    </div>
+</header>
+
+<!-- Hero Compacto -->
+<section class="hero-compact">
+    <div class="container">
+        <div class="hero-content">
+            <div class="hero-text-block">
+                <h1>As últimas notícias de <span class="hero-highlight">cultura pop</span></h1>
+                <p>Cobertura completa de filmes, games, animes e HQs. Informação verificada por quem entende do assunto.</p>
+                <div class="hero-meta">
+                    <div class="hero-meta-item">
+                        <span class="hero-meta-number">150+</span>
+                        <span>notícias</span>
+                    </div>
+                    <div class="hero-meta-item">
+                        <span class="hero-meta-number">4</span>
+                        <span>categorias</span>
+                    </div>
+                    <div class="hero-meta-item">
+                        <span class="hero-meta-number">Diário</span>
+                        <span>atualização</span>
+                    </div>
+                </div>
+            </div>
+            <div class="hero-mascot-container">
+                <img src="../mascotes.png" alt="2 Nerds" class="hero-mascot-small">
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Layout Principal: Grid + Sidebar -->
+<section class="portal-main-layout">
+    <div class="container">
+        <div class="portal-grid">
+            
+            <!-- ÁREA DE CONTEÚDO PRINCIPAL -->
+            <div class="main-content-area">
+                
+                <!-- Destaque Principal -->
+                <div class="featured-section">
+                    <!-- Featured Main -->
+                    <article class="featured-main">
+                        <img src="https://via.placeholder.com/800x400/1a1a1a/ffffff?text=GTA+6" 
+                             alt="GTA 6" 
+                             class="featured-main-image">
+                        <div class="featured-main-content">
+                            <span class="featured-main-category">GAMES</span>
+                            <h2 class="featured-main-title">
+                                <a href="#">GTA 6: Rockstar revela primeiras imagens oficiais e data de lançamento</a>
+                            </h2>
+                            <p class="featured-main-summary">
+                                Após anos de especulação, a Rockstar Games finalmente confirmou o tão esperado Grand Theft Auto VI. O jogo chegará em 2025 para PlayStation 5 e Xbox Series X/S.
+                            </p>
+                            <div class="featured-main-meta">
+                                <img src="../leandro.png" alt="Leandro">
+                                <span>Leandro</span>
+                                <span>•</span>
+                                <span>Há 2 horas</span>
+                                <span>•</span>
+                                <span>👁️ 15.234</span>
+                            </div>
+                        </div>
+                    </article>
+                    
+                    <!-- Featured Secondary -->
+                    <div class="featured-secondary">
+                        <article class="featured-secondary-item">
+                            <img src="https://via.placeholder.com/100/1a1a1a/ffffff" 
+                                 alt="Post 2" 
+                                 class="featured-secondary-image">
+                            <div class="featured-secondary-content">
+                                <div class="featured-secondary-category">FILMES</div>
+                                <h3 class="featured-secondary-title">
+                                    Dune 3 já tem data de estreia confirmada pela Warner
+                                </h3>
+                                <div class="featured-secondary-meta">
+                                    Há 3 horas • 8.124 views
+                                </div>
+                            </div>
+                        </article>
+                        
+                        <article class="featured-secondary-item">
+                            <img src="https://via.placeholder.com/100/1a1a1a/ffffff" 
+                                 alt="Post 3" 
+                                 class="featured-secondary-image">
+                            <div class="featured-secondary-content">
+                                <div class="featured-secondary-category">ANIMES</div>
+                                <h3 class="featured-secondary-title">
+                                    One Piece: episódio 1100 quebra recordes de audiência
+                                </h3>
+                                <div class="featured-secondary-meta">
+                                    Há 5 horas • 6.890 views
+                                </div>
+                            </div>
+                        </article>
+                        
+                        <article class="featured-secondary-item">
+                            <img src="https://via.placeholder.com/100/1a1a1a/ffffff" 
+                                 alt="Post 4" 
+                                 class="featured-secondary-image">
+                            <div class="featured-secondary-content">
+                                <div class="featured-secondary-category">HQS</div>
+                                <h3 class="featured-secondary-title">
+                                    Marvel anuncia novo evento multiversal para 2026
+                                </h3>
+                                <div class="featured-secondary-meta">
+                                    Há 6 horas • 5.432 views
+                                </div>
+                            </div>
+                        </article>
+                    </div>
+                </div>
+                
+                <!-- Grid de Notícias (3 colunas) -->
+                <div class="news-grid-3col">
+                    <article class="news-card-compact">
+                        <img src="https://via.placeholder.com/400x180/1a1a1a/ffffff" 
+                             alt="Notícia 1" 
+                             class="news-card-compact-image">
+                        <div class="news-card-compact-content">
+                            <div class="news-card-compact-category">GAMES</div>
+                            <h3 class="news-card-compact-title">
+                                <a href="#">Hollow Knight Silksong finalmente ganha trailer</a>
+                            </h3>
+                            <div class="news-card-compact-meta">
+                                <img src="../marcelo.png" alt="Marcelo">
+                                <span>Marcelo</span>
+                                <span>•</span>
+                                <span>Há 8h</span>
+                            </div>
+                        </div>
+                    </article>
+                    
+                    <article class="news-card-compact">
+                        <img src="https://via.placeholder.com/400x180/1a1a1a/ffffff" 
+                             alt="Notícia 2" 
+                             class="news-card-compact-image">
+                        <div class="news-card-compact-content">
+                            <div class="news-card-compact-category">FILMES</div>
+                            <h3 class="news-card-compact-title">
+                                <a href="#">Deadpool 4 já está em desenvolvimento na Marvel</a>
+                            </h3>
+                            <div class="news-card-compact-meta">
+                                <img src="../leandro.png" alt="Leandro">
+                                <span>Leandro</span>
+                                <span>•</span>
+                                <span>Há 10h</span>
+                            </div>
+                        </div>
+                    </article>
+                    
+                    <article class="news-card-compact">
+                        <img src="https://via.placeholder.com/400x180/1a1a1a/ffffff" 
+                             alt="Notícia 3" 
+                             class="news-card-compact-image">
+                        <div class="news-card-compact-content">
+                            <div class="news-card-compact-category">ANIMES</div>
+                            <h3 class="news-card-compact-title">
+                                <a href="#">Attack on Titan terá filme live-action da Warner</a>
+                            </h3>
+                            <div class="news-card-compact-meta">
+                                <img src="../marcelo.png" alt="Marcelo">
+                                <span>Marcelo</span>
+                                <span>•</span>
+                                <span>Há 12h</span>
+                            </div>
+                        </div>
+                    </article>
+                    
+                    <article class="news-card-compact">
+                        <img src="https://via.placeholder.com/400x180/1a1a1a/ffffff" 
+                             alt="Notícia 4" 
+                             class="news-card-compact-image">
+                        <div class="news-card-compact-content">
+                            <div class="news-card-compact-category">GAMES</div>
+                            <h3 class="news-card-compact-title">
+                                <a href="#">Nintendo Switch 2: vazam especificações completas</a>
+                            </h3>
+                            <div class="news-card-compact-meta">
+                                <img src="../leandro.png" alt="Leandro">
+                                <span>Leandro</span>
+                                <span>•</span>
+                                <span>Há 14h</span>
+                            </div>
+                        </div>
+                    </article>
+                    
+                    <article class="news-card-compact">
+                        <img src="https://via.placeholder.com/400x180/1a1a1a/ffffff" 
+                             alt="Notícia 5" 
+                             class="news-card-compact-image">
+                        <div class="news-card-compact-content">
+                            <div class="news-card-compact-category">HQS</div>
+                            <h3 class="news-card-compact-title">
+                                <a href="#">DC Comics anuncia reboot do Batman nas HQs</a>
+                            </h3>
+                            <div class="news-card-compact-meta">
+                                <img src="../marcelo.png" alt="Marcelo">
+                                <span>Marcelo</span>
+                                <span>•</span>
+                                <span>Há 16h</span>
+                            </div>
+                        </div>
+                    </article>
+                    
+                    <article class="news-card-compact">
+                        <img src="https://via.placeholder.com/400x180/1a1a1a/ffffff" 
+                             alt="Notícia 6" 
+                             class="news-card-compact-image">
+                        <div class="news-card-compact-content">
+                            <div class="news-card-compact-category">FILMES</div>
+                            <h3 class="news-card-compact-title">
+                                <a href="#">Avatar 3 tem primeiro teaser divulgado pela Disney</a>
+                            </h3>
+                            <div class="news-card-compact-meta">
+                                <img src="../leandro.png" alt="Leandro">
+                                <span>Leandro</span>
+                                <span>•</span>
+                                <span>Há 18h</span>
+                            </div>
+                        </div>
+                    </article>
+                </div>
+                
+                <!-- Bloco por Categoria: Games -->
+                <div class="category-block">
+                    <div class="category-block-header">
+                        <h2 class="category-block-title" style="color: #3498db">
+                            🎮 GAMES
+                        </h2>
+                        <a href="#" class="category-block-link">Ver todas →</a>
+                    </div>
+                    <div class="news-grid-3col">
+                        <article class="news-card-compact">
+                            <img src="https://via.placeholder.com/400x180/1a1a1a/ffffff" 
+                                 alt="Game 1" 
+                                 class="news-card-compact-image">
+                            <div class="news-card-compact-content">
+                                <h3 class="news-card-compact-title">
+                                    <a href="#">Zelda Tears of the Kingdom ganha DLC surpresa</a>
+                                </h3>
+                                <div class="news-card-compact-meta">
+                                    <img src="../leandro.png" alt="Leandro">
+                                    <span>Leandro</span>
+                                    <span>•</span>
+                                    <span>Ontem</span>
+                                </div>
+                            </div>
+                        </article>
+                        
+                        <article class="news-card-compact">
+                            <img src="https://via.placeholder.com/400x180/1a1a1a/ffffff" 
+                                 alt="Game 2" 
+                                 class="news-card-compact-image">
+                            <div class="news-card-compact-content">
+                                <h3 class="news-card-compact-title">
+                                    <a href="#">Elden Ring 2 confirmado pela FromSoftware</a>
+                                </h3>
+                                <div class="news-card-compact-meta">
+                                    <img src="../marcelo.png" alt="Marcelo">
+                                    <span>Marcelo</span>
+                                    <span>•</span>
+                                    <span>Ontem</span>
+                                </div>
+                            </div>
+                        </article>
+                        
+                        <article class="news-card-compact">
+                            <img src="https://via.placeholder.com/400x180/1a1a1a/ffffff" 
+                                 alt="Game 3" 
+                                 class="news-card-compact-image">
+                            <div class="news-card-compact-content">
+                                <h3 class="news-card-compact-title">
+                                    <a href="#">The Last of Us Part III tem desenvolvimento iniciado</a>
+                                </h3>
+                                <div class="news-card-compact-meta">
+                                    <img src="../leandro.png" alt="Leandro">
+                                    <span>Leandro</span>
+                                    <span>•</span>
+                                    <span>Há 2 dias</span>
+                                </div>
+                            </div>
+                        </article>
+                    </div>
+                </div>
+                
+            </div>
+            
+            <!-- SIDEBAR -->
+            <aside class="sidebar">
+                
+                <!-- Trending Widget -->
+                <div class="sidebar-widget">
+                    <h3 class="sidebar-widget-title">🔥 EM ALTA</h3>
+                    <div class="trending-list">
+                        <a href="#" class="trending-item">
+                            <div class="trending-number">1</div>
+                            <div class="trending-content">
+                                <div class="trending-content-title">
+                                    GTA 6: Rockstar revela primeiras imagens oficiais
+                                </div>
+                                <div class="trending-content-meta">
+                                    Games • Há 2h
+                                </div>
+                            </div>
+                        </a>
+                        
+                        <a href="#" class="trending-item">
+                            <div class="trending-number">2</div>
+                            <div class="trending-content">
+                                <div class="trending-content-title">
+                                    Dune 3 já tem data de estreia confirmada
+                                </div>
+                                <div class="trending-content-meta">
+                                    Filmes • Há 3h
+                                </div>
+                            </div>
+                        </a>
+                        
+                        <a href="#" class="trending-item">
+                            <div class="trending-number">3</div>
+                            <div class="trending-content">
+                                <div class="trending-content-title">
+                                    One Piece: episódio 1100 quebra recordes
+                                </div>
+                                <div class="trending-content-meta">
+                                    Animes • Há 5h
+                                </div>
+                            </div>
+                        </a>
+                        
+                        <a href="#" class="trending-item">
+                            <div class="trending-number">4</div>
+                            <div class="trending-content">
+                                <div class="trending-content-title">
+                                    Marvel anuncia novo evento multiversal
+                                </div>
+                                <div class="trending-content-meta">
+                                    HQs • Há 6h
+                                </div>
+                            </div>
+                        </a>
+                        
+                        <a href="#" class="trending-item">
+                            <div class="trending-number">5</div>
+                            <div class="trending-content">
+                                <div class="trending-content-title">
+                                    Hollow Knight Silksong ganha trailer
+                                </div>
+                                <div class="trending-content-meta">
+                                    Games • Há 8h
+                                </div>
+                            </div>
+                        </a>
+                    </div>
+                </div>
+                
+                <!-- Categories Widget -->
+                <div class="sidebar-widget">
+                    <h3 class="sidebar-widget-title">📂 CATEGORIAS</h3>
+                    <div class="categories-widget-list">
+                        <a href="#" class="category-widget-item" style="border-left-color: #e74c3c">
+                            <div class="category-widget-name">
+                                <span>🎬</span>
+                                <span>Filmes</span>
+                            </div>
+                            <div class="category-widget-count">42</div>
+                        </a>
+                        
+                        <a href="#" class="category-widget-item" style="border-left-color: #3498db">
+                            <div class="category-widget-name">
+                                <span>🎮</span>
+                                <span>Games</span>
+                            </div>
+                            <div class="category-widget-count">38</div>
+                        </a>
+                        
+                        <a href="#" class="category-widget-item" style="border-left-color: #f39c12">
+                            <div class="category-widget-name">
+                                <span>⚡</span>
+                                <span>Animes</span>
+                            </div>
+                            <div class="category-widget-count">35</div>
+                        </a>
+                        
+                        <a href="#" class="category-widget-item" style="border-left-color: #9b59b6">
+                            <div class="category-widget-name">
+                                <span>💥</span>
+                                <span>HQs</span>
+                            </div>
+                            <div class="category-widget-count">28</div>
+                        </a>
+                    </div>
+                </div>
+                
+            </aside>
+            
+        </div>
+    </div>
+</section>
+
+<!-- Footer -->
+<footer class="footer">
+    <div class="container">
+        <div class="footer-content">
+            <img src="../logo.png" alt="2 Nerds" class="footer-logo">
+            <p>&copy; 2026 2 Nerds. Todos os direitos reservados.</p>
+            <p style="font-size: 0.85rem; margin-top: 1rem;">
+                Portal de notícias de cultura pop | Filmes • Games • Animes • HQs
+            </p>
+        </div>
+    </div>
+</footer>
+
+</body>
+</html>

@@ -1,0 +1,56 @@
+═══════════════════════════════════════════════════════════════
+  🎮 2 NERDS - DEMO ESTÁTICA  
+  Versão HTML pura - Sem instalação necessária!
+═══════════════════════════════════════════════════════════════
+
+✨ COMO ABRIR A DEMO:
+
+1. Localize o arquivo:
+   index.html
+   
+2. Clique duas vezes nele
+   OU
+   Clique com botão direito → "Abrir com" → Chrome/Edge/Firefox
+
+3. Pronto! A demo vai abrir no navegador! 🎉
+
+
+📄 PÁGINAS DISPONÍVEIS:
+
+• index.html              → Home com hero e cards
+• post-gta6.html         → Post individual completo  
+• categoria-games.html   → Página de categoria Games
+
+
+🎨 O QUE VOCÊ VAI VER:
+
+✓ Design dark mode (preto + vermelho + amarelo)
+✓ Hero gigante com post em destaque
+✓ Cards com hover effects
+✓ Avatares de Leandro e Marcelo
+✓ Badges "CONFIRMADO" e "RUMOR"
+✓ Layout responsive (funciona em mobile)
+✓ Todos os estilos da identidade 2 Nerds
+
+
+💡 DICA:
+
+Se as imagens não aparecerem, é porque os caminhos relativos
+estão configurados para a estrutura do projeto. 
+
+As imagens estão em:
+../logo.png
+../assets/images/leandro.png
+../assets/images/marcelo.png
+../assets/images/default-thumb.jpg
+
+
+🎯 PRÓXIMO PASSO:
+
+Para ter a versão completa funcionando com banco de dados,
+basta instalar XAMPP e seguir o guia COMO_VER_DEMO.md
+
+
+═══════════════════════════════════════════════════════════════
+Desenvolvido com ❤️ para demonstração do Portal 2 Nerds
+═══════════════════════════════════════════════════════════════
