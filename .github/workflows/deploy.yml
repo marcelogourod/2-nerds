@@ -1,4 +1,4 @@
-﻿name: Deploy Backend (Railway)
+name: Deploy Backend (Railway)
 
 on:
   push:
@@ -31,7 +31,7 @@ jobs:
       contents: read
       pull-requests: write
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - uses: pnpm/action-setup@v3  # v3 le versao do package.json automaticamente
       - uses: actions/setup-node@v4
         with:
@@ -64,7 +64,7 @@ jobs:
       contents: read
     if: github.event_name == 'push' && startsWith(github.ref, 'refs/heads/feature/')
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - uses: bervProject/railway-deploy@c8b8e2f0da766585bcb50512e99789a4434c79a8
         with:
           railway_token: ${{ secrets.RAILWAY_TOKEN_DEV }}
@@ -80,7 +80,7 @@ jobs:
     environment:
       name: staging
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - uses: bervProject/railway-deploy@c8b8e2f0da766585bcb50512e99789a4434c79a8
         with:
           railway_token: ${{ secrets.RAILWAY_TOKEN_HML }}
@@ -99,7 +99,7 @@ jobs:
       # IMPORTANTE: Configurar no GitHub -> Settings -> Environments -> production:
       #   Required reviewers (minimo 1 aprovador)
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - name: Deploy to Railway PRD
         uses: bervProject/railway-deploy@c8b8e2f0da766585bcb50512e99789a4434c79a8
         with:
